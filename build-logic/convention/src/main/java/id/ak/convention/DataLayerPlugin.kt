@@ -1,6 +1,6 @@
 package id.ak.convention
 
-import com.android.build.gradle.LibraryExtension
+import com.android.build.api.dsl.LibraryExtension
 import id.ak.convention.configs.configAndroid
 import id.ak.convention.constants.ConventionConstants
 import id.ak.convention.ext.alias
@@ -19,7 +19,6 @@ class DataLayerPlugin : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 alias(libs.plugins.android.library)
-                alias(libs.plugins.kotlin.android)
                 alias(libs.plugins.hilt)
                 alias(libs.plugins.ksp)
                 alias(libs.plugins.kotlin.serialization)
@@ -27,7 +26,6 @@ class DataLayerPlugin : Plugin<Project> {
 
             extensions.configure<LibraryExtension> {
                 configAndroid(this)
-                defaultConfig.targetSdk = libs.versions.targetSdk.get().toIntOrNull()
             }
 
             dependencies {
