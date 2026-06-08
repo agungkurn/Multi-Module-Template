@@ -32,6 +32,7 @@ class FeatureLayerPlugin : Plugin<Project> {
 
             dependencies {
                 add(ConventionConstants.KSP, libs.hilt.compiler.get())
+                add(ConventionConstants.KSP, libs.kotlin.metadata.get())
                 implementation(project(ConventionConstants.commonCoreModule))
                 implementation(project(ConventionConstants.commonUiModule))
                 implementation(project(ConventionConstants.domainModule))
